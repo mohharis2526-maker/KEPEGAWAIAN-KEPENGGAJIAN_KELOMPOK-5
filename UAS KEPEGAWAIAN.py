@@ -51,16 +51,17 @@ id_terdaftar = set()
 
 DAFTAR_JABATAN = ("Manager", "Admin", "Staff")
 
+# MEMASUKKAN ID AWAL KE DALAM SET
 for data in pegawai:
     id_terdaftar.add(data["id"])
 
 
-# ganti ke rupiah
+# FORMAT RUPIAH
 def rupiah(angka):
     return "Rp " + f"{angka:,}"
 
 
-# ini login ya
+# LOGIN
 def login():
     print("\n   LOGIN SISTEM   ")
 
@@ -88,6 +89,7 @@ def login():
             print("Username atau password salah!")
 
 
+# INPUT ID
 def input_id():
     while True:
         id_pegawai = input("Masukkan ID pegawai (4 angka): ")
@@ -112,11 +114,11 @@ def input_nama():
     while True:
         nama = input("Masukkan nama pegawai: ")
 
-        if nama == "" or nama.isspace():
+        if nama == "" :
             print("Nama tidak boleh kosong!")
 
-        elif not all(huruf.isalpha() or huruf.isspace() for huruf in nama):
-            print("Nama hanya boleh berisi huruf dan spasi!")
+        elif not all(huruf.isalpha()  for huruf in nama):
+            print("Nama hanya boleh berisi huruf ")
 
         else:
             return nama
@@ -133,7 +135,6 @@ def input_jabatan():
 
         if pilihan in DAFTAR_JABATAN:
             return pilihan
-
         else:
             print("Jabatan tidak tersedia!")
 
@@ -142,10 +143,13 @@ def input_angka(pesan):
     while True:
         try:
             angka = int(input(pesan))
+
             if angka < 0:
                 print("Angka tidak boleh negatif!")
+
             else:
                 return angka
+
         except ValueError:
             print("Input harus berupa angka bulat!")
 
@@ -190,7 +194,6 @@ def input_gaji(jabatan):
             return gaji_pokok, tunjangan, potongan
 
 
-
 def tambah_pegawai():
     print("\n=== TAMBAH DATA KARYAWAN ===")
 
@@ -215,6 +218,7 @@ def tambah_pegawai():
     print("Data karyawan berhasil ditambahkan!")
 
 
+#
 def tampilkan_semua_pegawai():
     print("\n DAFTAR SELURUH KARYAWAN ")
 
@@ -230,8 +234,10 @@ def tampilkan_semua_pegawai():
             print("Gaji Bersih :", rupiah(hitung_gaji_bersih(data)))
 
 
+
+
 def ubah_pegawai():
-    print("\n===UBAH DATA KARYAWAN===")
+    print("\n UBAH DATA KARYAWAN ")
 
     id_cari = input("Masukkan ID karyawan: ")
 
@@ -262,8 +268,9 @@ def ubah_pegawai():
     print("Data karyawan tidak ditemukan!")
 
 
+
 def hapus_pegawai():
-    print("\n=== HAPUS DATA KARYAWAN ===")
+    print("\n HAPUS DATA KARYAWAN ")
 
     id_cari = input("Masukkan ID karyawan: ")
 
@@ -282,16 +289,20 @@ def hapus_pegawai():
                 pegawai.remove(data)
                 id_terdaftar.remove(id_cari)
                 print("Data karyawan berhasil dihapus!")
+
             elif konfirmasi.lower() == "n":
                 print("Penghapusan dibatalkan!")
+
             else:
                 print("Konfirmasi tidak valid!")
+
             return
+
     print("Data karyawan tidak ditemukan!")
 
 
 def tampilkan_slip_gaji():
-    print("\n=== CETAK SLIP GAJI ===")
+    print("\n CETAK SLIP GAJI ")
 
     id_cari = input("Masukkan ID karyawan: ")
 
@@ -302,24 +313,22 @@ def tampilkan_slip_gaji():
     for data in pegawai:
         if data["id"] == id_cari:
 
-            print("\n========== SLIP GAJI ==========")
+            print("\n SLIP GAJI ")
             print("ID Pegawai  :", data["id"])
             print("Nama        :", data["nama"])
             print("Jabatan     :", data["jabatan"])
-            print("-------------------------------")
+
             print("Gaji Pokok  :", rupiah(data["gaji_pokok"]))
             print("Tunjangan   :", rupiah(data["tunjangan"]))
             print("Potongan    :", rupiah(data["potongan"]))
-            print("-------------------------------")
+
             print("Gaji Bersih :", rupiah(hitung_gaji_bersih(data)))
-            print("===============================")
             return
 
     print("Data karyawan tidak ditemukan!")
-
 
 def data_saya(id_pegawai):
-    print("\n=== DATA KARYAWAN SAYA ===")
+    print("\n DATA KARYAWAN SAYA ")
 
     for data in pegawai:
         if data["id"] == id_pegawai:
@@ -332,27 +341,26 @@ def data_saya(id_pegawai):
 
     print("Data karyawan tidak ditemukan!")
 
+
 def slip_gaji_saya(id_pegawai):
-    print("\n=== SLIP GAJI SAYA ===")
+    print("\n SLIP GAJI SAYA ")
 
     for data in pegawai:
         if data["id"] == id_pegawai:
 
-            print("\n========== SLIP GAJI ==========")
+            print("\n SLIP GAJI ")
             print("ID Pegawai  :", data["id"])
             print("Nama        :", data["nama"])
             print("Jabatan     :", data["jabatan"])
-            print("-------------------------------")
+
             print("Gaji Pokok  :", rupiah(data["gaji_pokok"]))
             print("Tunjangan   :", rupiah(data["tunjangan"]))
             print("Potongan    :", rupiah(data["potongan"]))
-            print("-------------------------------")
+
             print("Gaji Bersih :", rupiah(hitung_gaji_bersih(data)))
-            print("===============================")
             return
 
     print("Data karyawan tidak ditemukan!")
-
 
 
 def menu_admin():
