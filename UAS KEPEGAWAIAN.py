@@ -2,7 +2,6 @@ pegawai = [
     {
         "id": "0001",
         "nama": "nana",
-        "alamat":"",
         "jabatan": "admin",
         "username": "nana",
         "password": "nana123",
@@ -72,7 +71,7 @@ def input_nama():
         nama = input("Masukkan nama pegawai: ")
 
         if nama == "":
-            print("Nama tidak boleh kosong!")
+            print("Nama tidak boleh kosong")
         elif not all(huruf.isalpha() for huruf in nama):
             print("Nama hanya boleh berisi huruf ")
         else:
@@ -88,9 +87,9 @@ def input_id():
         elif not id_pegawai.isdigit():
             print("ID hanya boleh berisi angka")
         elif len(id_pegawai) != 4:
-            print("ID harus terdiri dari 4 angka!")
+            print("ID harus terdiri dari 4 angka")
         elif id_pegawai in id_terdaftar:
-            print("ID sudah terdaftar!")
+            print("ID sudah terdaftar")
         else:
             return id_pegawai
 
@@ -211,14 +210,9 @@ def login():
         print("Username atau password salah!")
 
 
-
-
-# PERHITUNGAN GAJI
 def hitung_gaji_bersih(data):
     return data["gaji_pokok"] + data["tunjangan"]
 
-
-# CREATE - MENAMBAHKAN KARYAWAN
 def tambah_pegawai():
     print("\n=== TAMBAH DATA KARYAWAN ===")
 
@@ -248,8 +242,6 @@ def tambah_pegawai():
     print("\nData karyawan dan akun login berhasil ditambahkan!")
 
 
-
-# READ - MENAMPILKAN DATA KARYAWAN
 def tampilkan_semua_pegawai():
     print("\n=== DAFTAR SELURUH KARYAWAN ===")
 
@@ -270,7 +262,6 @@ def tampilkan_semua_pegawai():
     print("--------------------------------")
 
 
-# UPDATE - MENGUBAH DATA KARYAWAN
 def ubah_pegawai():
     print("\n=== UBAH DATA KARYAWAN ===")
     id_cari = input_teks("Masukkan ID karyawan: ")
@@ -308,7 +299,7 @@ def ubah_pegawai():
         elif pilihan == "2":
             role_baru = input_jabatan(data["id"])
 
-            # Admin boleh lebih dari satu, tetapi Admin terakhir tidak boleh diturunkan jabatannya.
+        
             jumlah_admin = sum(1 for item in pegawai if item["jabatan"] == "admin")
             if data["jabatan"] == "admin" and role_baru != "admin" and jumlah_admin <= 1:
                 print("Role tidak dapat diubah. Sistem harus memiliki minimal satu Admin.")
